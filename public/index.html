@@ -6,257 +6,230 @@
 <title>Saikiran Pasunuti, full stack developer</title>
 <meta name="description" content="Full stack developer in Bengaluru building search, automation and AI agents with Java, Spring Boot, Angular and Python.">
 <meta property="og:title" content="Saikiran Pasunuti, full stack developer">
-<meta property="og:description" content="Search, automation and AI agents for the spare-parts trade.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffc21a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%231e1a4b'/%3E%3C/svg%3E">
+<meta property="og:description" content="Search, automation and AI agents that run in production.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M21 11c-1-2-3-3-5-3-3 0-5 1.5-5 4 0 5 10 3 10 8 0 2.5-2 4-5 4s-5-1-6-3' fill='none' stroke='%238ab6ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--gold:#ffc21a;--ink:#1e1a4b;--soft:#56527a;--mist:#ecebf5;--line:#c9c6de;--white:#fff}
+:root{color-scheme:dark;--bg:#000;--panel:#101114;--ink:#f4f5f7;--soft:#a6abb5;--line:#2a2d34;--acc:#8ab6ff;--on:#000;--rule:#ffc46b;--tint:#16233b}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:1rem}
-body{margin:0;background:var(--white);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
 a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0}
-ul,ol{padding:0;list-style:none}
-h1,h2{font-stretch:118%;font-weight:750;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,3.7vw,3.2rem)}
-h2{font-size:clamp(1.7rem,3vw,2.4rem)}
-h3{font-size:1.25rem;font-weight:700;line-height:1.3}
-.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
-.top{background:var(--gold)}
-.bar{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem;padding-top:1.4rem;padding-bottom:1.4rem}
-.bar strong{font-stretch:118%;font-weight:750}
-.bar nav{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
-.bar nav a{text-decoration:none;padding:.2rem 0}
-.bar nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem 2rem;align-items:center;padding-top:2rem;padding-bottom:3.5rem}
-.lede{margin-top:1.2rem;max-width:34rem;font-size:1.15rem}
-.demo{margin-top:2rem;max-width:34rem}
-.demo label{display:block;font-weight:650;margin-bottom:.5rem}
-.demo input{width:100%;font:inherit;font-size:1.25rem;color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:0;padding:.75rem .9rem}
-.tries{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.6rem}
-.tries button{font:inherit;color:inherit;background:none;border:0;padding:.25rem 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
-.out{margin-top:1rem;min-height:6.2rem}
-.out b{font-size:1.35rem;font-weight:750}
-.note{font-size:.95rem;max-width:34rem}
-svg.rig{display:block;width:100%;height:auto;overflow:visible}
-.part{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.part .f{fill:var(--gold);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.part .q{fill:var(--gold)}
-.part .d{fill:none;stroke:var(--ink);stroke-width:1.4}
-.part.on .f,.part.on .q{fill:var(--white)}
-.tag circle{fill:var(--gold);stroke:var(--ink);stroke-width:1.6}
-.tag text{font-size:17px;font-weight:650;text-anchor:middle;fill:var(--ink)}
-.tag line{stroke:var(--ink);stroke-width:1.2}
-.part.on .tag circle{fill:var(--ink)}
-.part.on .tag text{fill:var(--white)}
-section{padding:clamp(3.5rem,8vw,6.5rem) 0 0}
-.intro{margin-top:.9rem;max-width:42rem;color:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2.5rem;border-top:3px solid var(--ink)}
-.steps li{padding:1rem 1.2rem 1.4rem 0;position:relative}
-.steps li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
-.steps li.ai::before{background:var(--gold)}
-.steps b{display:block;margin-bottom:.25rem}
-.steps p{font-size:1rem;line-height:1.5;color:var(--soft)}
-.key{margin-top:1rem;color:var(--soft);font-size:.95rem}
-.key i{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:2px solid var(--ink);margin:0 .4em 0 0;vertical-align:-.05em}
-.key i.g{background:var(--gold)}
-.key span{margin-right:1.4rem}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2.5rem;margin-top:2.2rem}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.15rem,4vw,2.5rem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--acc);color:var(--on);padding:.6rem 1rem;z-index:9}.skip:focus{top:1rem}
+h1{font-size:clamp(2.6rem,6.4vw,4.75rem);font-weight:750;line-height:1;letter-spacing:-.035em}
+h2{font-size:clamp(1.75rem,3.2vw,2.4rem);font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:1.3rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.sub{margin-top:.8rem;max-width:40rem;color:var(--soft)}
+.head{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:1.75rem;min-height:4.25rem}
+.head strong{margin-right:auto;font-weight:700}.head strong a{text-decoration:none}
+.head nav{display:flex;gap:1.6rem}
+.head nav a{text-decoration:none;color:var(--soft);padding:.35rem 0;border-bottom:2px solid transparent}
+.head nav a:hover{color:var(--ink)}.head nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.55rem 1.25rem;border:1px solid var(--acc);border-radius:.5rem;background:var(--acc);color:var(--on);font-weight:650;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+.btn.alt{background:none;color:var(--acc)}.btn.alt:hover{background:var(--panel);filter:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem 3.5rem;align-items:center;padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+.lede{margin-top:1.6rem;max-width:36rem;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.facts{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between;padding-top:1.4rem;padding-bottom:clamp(3rem,6vw,5rem)}
+.facts dt{color:var(--soft)}.facts dd{font-weight:550}
+.live{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.bar{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.1rem;border-bottom:1px solid var(--line)}
+.bar p{margin-right:auto;font-weight:600}.bar span{color:var(--soft);font-weight:400}
+.bar button{background:none;border:1px solid var(--line);border-radius:.4rem;min-height:2.4rem;min-width:4.6rem;padding:.2rem .8rem}.bar button:hover{border-color:var(--acc)}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);padding:1.2rem .6rem .4rem;text-align:center;color:var(--soft)}
+.pipe li{position:relative;--c:var(--rule)}.pipe .ai{--c:var(--acc)}
+.pipe li::before{content:"";display:block;width:.9rem;height:.9rem;margin:0 auto .45rem;border-radius:50%;border:2px solid var(--line);background:var(--panel);position:relative;z-index:1;transition:background .3s,border-color .3s}
+.pipe li:not(:first-child)::after{content:"";position:absolute;top:.4rem;right:50%;width:100%;height:2px;background:linear-gradient(90deg,var(--c),var(--c)) 0 0/0 100% no-repeat var(--line);transition:background-size .5s}
+.pipe .done::before,.pipe .now::before{background:var(--c);border-color:var(--c)}
+.pipe .done::after,.pipe .now::after{background-size:100% 100%!important}
+.pipe .now{color:var(--ink);font-weight:650}.pipe .now::before{animation:ping 1.3s infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 .8rem transparent}}
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.1rem;padding:1.1rem;min-height:22.5rem}
+.chat{display:flex;flex-direction:column;gap:.7rem}
+.msg{background:#1d2026;border-radius:.25rem .9rem .9rem .9rem;padding:.65rem .9rem;animation:pop .3s}
+.msg small{display:block;font-size:.95rem;color:var(--soft)}
+.msg.out{background:#2b2417;border-radius:.9rem .25rem .9rem .9rem;margin-left:1.4rem}
+.msg.bill{border-radius:.2rem;background:#e9ebef;color:#15171b;white-space:pre-line}.msg.bill small{color:#4a4f59}
+@keyframes pop{from{opacity:0;transform:translateY(.5rem)}}
+.dots{display:flex;gap:.3rem;width:fit-content;padding:.95rem}.dots i{width:.45rem;height:.45rem;border-radius:50%;background:var(--soft);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.2}}
+.msg b{font-weight:inherit;border-radius:.2rem;transition:background .3s,color .3s,box-shadow .3s}
+.msg b.hit{background:var(--acc);color:#000;box-shadow:0 0 0 .15rem var(--acc)}
+.read dt{color:var(--soft)}.read div{display:flex;justify-content:space-between;gap:.8rem;padding:.42rem 0;border-bottom:1px solid var(--line);min-height:2.6rem}
+.read dd{font-weight:600;text-align:right}.read dd.new{animation:flash 1s}.read dd.gap{color:var(--rule)}
+@keyframes flash{from{color:var(--acc);text-shadow:0 0 .8rem var(--acc)}}
+.say{display:flex;align-items:center;gap:.7rem;padding:.85rem 1.1rem;border-top:1px solid var(--line);min-height:3.6rem;font-weight:550}
+.say::before{content:"";flex:none;width:.6rem;height:1.15rem;background:var(--c,var(--rule));animation:dot 1s steps(2) infinite}
+.paused *,.paused *::before{animation-play-state:paused!important}
+.case{background:var(--panel);padding:clamp(3.5rem,7vw,5.5rem) 0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.5rem}
+.steps li{border-top:3px solid var(--rule);padding-top:.9rem}.steps .ai{border-color:var(--acc)}
+.steps p{margin-top:.35rem;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.8rem;margin-top:1.6rem}.key span::before{content:"";display:inline-block;width:1.2rem;height:3px;background:var(--rule);margin-right:.6rem;vertical-align:.3em}.key .ai::before{background:var(--acc)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 3rem;margin-top:3rem}
 .why p{margin-top:.4rem;color:var(--soft)}
-.stack{margin-top:1.8rem;font-weight:600}
-.more{margin-top:3.5rem;border-bottom:1px solid var(--line)}
-details{border-top:1px solid var(--line)}
-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 1.5rem;gap:.3rem 2rem;padding:1.15rem 0;cursor:pointer;list-style:none;align-items:baseline}
-summary::-webkit-details-marker{display:none}
-summary span{color:var(--soft)}
-summary::after{content:"+";font-size:1.6rem;line-height:1;text-align:right}
-details[open] summary::after{content:"\2212"}
-summary:hover h3{text-decoration:underline;text-underline-offset:.2em}
-.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 1.5rem;gap:.6rem 2rem;padding-bottom:1.7rem}
-.body p{font-weight:600}
-.body ul{display:grid;gap:.55rem}
-.body li,.job li{padding-left:1.1rem;position:relative}
-.body li::before,.job li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;height:.4rem;background:var(--gold);box-shadow:0 0 0 1.5px var(--ink)}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:1.5rem 3rem;margin-top:2.2rem}
-.job>div:first-child p{color:var(--soft)}
-.job ul{display:grid;gap:.8rem;max-width:46rem}
-.skills{margin-top:2.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);column-gap:3rem}
-.skills dt,.skills dd{padding:.8rem 0;border-top:1px solid var(--line)}
-.skills dt{font-weight:650}
-.contact{margin-top:clamp(4rem,9vw,7rem);padding:clamp(3rem,7vw,5rem) 0;background:var(--ink);color:var(--white)}
-.contact :focus-visible{outline-color:var(--gold)}
-.contact p{margin-top:1rem;max-width:38rem;color:#d5d2ee}
-.mail{display:inline-block;margin-top:1.6rem;background:var(--gold);color:var(--ink);font-weight:700;font-size:1.15rem;padding:.85rem 1.3rem;text-decoration:none;overflow-wrap:anywhere}
-.mail:hover{background:var(--white)}
-.links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.8rem}
-@media(max-width:62rem){.hero{grid-template-columns:minmax(0,1fr)}.rig{max-width:40rem}}
-@media(max-width:52rem){
-.steps{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--ink);margin-left:9px}
-.steps li{padding:0 0 1.5rem 1.5rem}.steps li::before{top:.3rem;left:-12px}
-.why,.job{grid-template-columns:1fr}
-summary{grid-template-columns:minmax(0,1fr) 1.5rem}summary span{grid-column:1;grid-row:2}
-.body{grid-template-columns:1fr}
-.skills{grid-template-columns:1fr}.skills dd{border:0;padding-top:0}.skills dt{padding-bottom:.1rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.part{transition:none}}
-@media print{.demo,.rig,.bar nav{display:none}}
+.sec{padding-top:clamp(3.5rem,8vw,6.5rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.75rem}
+.chips button{min-height:2.75rem;padding:.4rem 1rem;border:1px solid var(--line);border-radius:2rem;background:none}
+.chips button:hover{border-color:var(--acc)}
+.chips [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:650}
+.count{margin-top:1rem;color:var(--soft)}
+.proj{margin-top:.75rem;border-bottom:1px solid var(--line)}
+.proj article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1rem 2.5rem;padding:2rem 0;border-top:1px solid var(--line)}
+.proj article[hidden]{display:none}
+.proj .t{margin-top:.5rem;color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;gap:.6rem 1.9rem}
+.flow li{position:relative;background:var(--panel);border-radius:.4rem;padding:.35rem .8rem;font-weight:550}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-1.5rem;top:50%;width:1.1rem;border-top:2px solid var(--line)}
+.flow li{border:1px solid var(--line)}.run .flow li{animation:lit 5s calc(var(--i)*.8s) infinite both}
+@keyframes lit{0%,24%,100%{background:var(--panel);color:var(--ink);border-color:var(--line)}5%,16%{background:var(--acc);color:#000;border-color:var(--acc)}}
+.proj details{margin-top:1rem}
+summary{cursor:pointer;color:var(--acc);font-weight:650;padding:.4rem 0;width:fit-content}
+details ul,.job ul{display:grid;gap:.6rem}details ul{margin-top:.6rem}
+details li,.job li{padding-left:1.15rem;position:relative}
+details li::before,.job li::before{content:"";position:absolute;left:0;top:.68em;width:.45rem;height:2px;background:var(--acc)}
+.job,.skills div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:.4rem 3.5rem}
+.job{margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid var(--line)}.job div p{color:var(--soft)}
+.skills{margin-top:2.25rem;border-bottom:1px solid var(--line)}
+.skills div{padding:.95rem 0;border-top:1px solid var(--line)}.skills dt{font-weight:650}
+.contact{margin-top:clamp(4rem,9vw,7rem);background:var(--panel);padding:clamp(3rem,7vw,5rem) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:2rem;align-items:center}
+.mail{display:block;margin-top:1.25rem;font-size:clamp(1.15rem,3vw,1.7rem);font-weight:650;overflow-wrap:anywhere}
+.contact .acts{margin:0}
+.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;padding-top:1.5rem;padding-bottom:1.5rem;color:var(--soft)}
+@media(max-width:56rem){
+.hero,.why,.proj article,.job,.skills div,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}}
+@media(max-width:44rem){.head .btn{display:none}.head .wrap{gap:.3rem 1rem;flex-wrap:wrap;padding-top:.5rem;min-height:0}.head nav{order:3;width:100%;justify-content:space-between;gap:.5rem;font-size:1rem}.flow{flex-direction:column;align-items:flex-start;gap:1rem}.flow li:not(:last-child)::after{right:auto;left:1.1rem;top:100%;width:0;height:1rem;border-top:0;border-left:2px solid var(--line)}.facts{display:grid;grid-template-columns:1fr}.desk{grid-template-columns:minmax(0,1fr);align-content:start}.chat{min-height:23rem}.say{min-height:5.2rem}.pipe{font-size:1rem}.bar span{display:block}html{scroll-padding-top:7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run .flow li,.msg,.dots i,.say::before,.pipe .now::before,.read dd.new{animation:none}}
+@media print{.head,.acts,.chips,.count,.live{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
-<body>
-<header class="top" id="top">
-<div class="wrap bar"><strong>Saikiran Pasunuti</strong>
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap">
+<strong><a href="#top">Saikiran Pasunuti</a></strong>
+<nav aria-label="Sections"><a href="#case">Featured</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+<a class="btn" href="#contact">Contact</a>
+</div></header>
+<main id="main">
 <div class="wrap hero">
-<div>
-<h1>I build software that turns messy requests into the right part.</h1>
-<p class="lede">Full stack developer in Bengaluru. I work across Java, Spring Boot, Angular and Python on search, automation and AI agents for the spare-parts trade.</p>
-<div class="demo">
-<label for="q">Ask for a brake part the way a garage would type it</label>
-<input id="q" type="text" value="frt brk pd" autocomplete="off" spellcheck="false" aria-describedby="note">
-<div class="tries" id="tries"></div>
-<div class="out" id="out" aria-live="polite"></div>
-<p class="note" id="note">This is a small demo with sample parts, running in your browser. The production search I built uses Elasticsearch.</p>
+<div><h1>Saikiran Pasunuti</h1>
+<p class="lede">Full stack developer building search, automation and AI agents that run in production.</p>
+<div class="acts"><a class="btn" href="#projects">See my projects</a><button class="btn alt copy" type="button">Copy email</button></div></div>
+<div class="live" id="live"><div class="bar"><p>My sourcing agent <span>replayed with sample data</span></p><button id="play" type="button">Pause</button></div>
+<p class="sr">Animation: the agent receives a parts request, messages vendors, reads their replies with AI, matches each reply to a request and prepares a quotation.</p>
+<div aria-hidden="true"><ol class="pipe"><li>Request</li><li>Ask</li><li class="ai">Read</li><li class="ai">Match</li><li>Quote</li></ol>
+<div class="desk"><div class="chat" id="chat"></div><dl class="read" id="read"></dl></div>
+<p class="say" id="now"></p></div></div>
 </div>
-</div>
-<svg class="rig" id="rig" viewBox="5 105 750 480" role="img" aria-label="Exploded drawing of a front wheel and brake assembly. The part matching the search is highlighted."></svg>
-</div>
-</header>
-
-<main class="wrap">
-<section id="work">
-<h2>An agent that sources parts and prepares quotations</h2>
-<p class="intro">A production AI agent in Python. It picks up new B2B requests, asks the right vendors on WhatsApp, reads what they send back, places bids and creates the quotation.</p>
-<ol class="steps">
-<li><b>Pick up the request</b><p>New requests are read from the B2B portal through Playwright.</p></li>
-<li><b>Ask vendors</b><p>Routing rules choose who to message, and when to remind them.</p></li>
-<li class="ai"><b>Read the replies</b><p>Chats, part photos, bill screenshots, PDFs and Excel files become part number, brand, MRP, stock and delivery time.</p></li>
-<li class="ai"><b>Match to a request</b><p>The whole group conversation is read alongside every open request to decide what each reply answers.</p></li>
-<li><b>Bid and quote</b><p>Bids are validated, then the best vendor is chosen on stock, discount and MRP.</p></li>
-</ol>
-<p class="key"><span><i class="g"></i>Gemini interprets</span><span><i></i>Python rules decide</span></p>
-<div class="why">
-<div><h3>AI errors stay contained</h3><p>The model only interprets messages. Routing, validation and vendor selection stay in ordinary code.</p></div>
-<div><h3>Tested on live replies first</h3><p>I compared OpenAI and Gemini models and ran the agent in shadow mode to check its decisions safely.</p></div>
-<div><h3>It recovers, and it asks</h3><p>Saved message memory lets it restart without re-reading around 45 WhatsApp groups. Unclear cases go to the operations team.</p></div>
-</div>
-<p class="stack">Python, Gemini, OpenAI, Playwright, PostgreSQL, Google Sheets</p>
-
-<div class="more">
-<details><summary><h3>Text search and quotation engine</h3><span>Finds parts from abbreviated, misspelt and inconsistent requests, then prices them.</span></summary>
-<div class="body"><p>Spring Boot, Elasticsearch</p><ul><li>Normalization and fuzzy matching handle differences in spelling, format and naming.</li><li>OEM-to-OES mapping, brand filters, warehouse stock and deduplication cut irrelevant results.</li><li>Pricing and inventory data feed the quotation, which is delivered over WhatsApp.</li></ul></div></details>
-<details><summary><h3>Spare parts suggestion engine</h3><span>Suggests relevant parts across a large and varied inventory.</span></summary>
-<div class="body"><p>Spring Boot, Elasticsearch</p><ul><li>Ranks suggestions using available stock, brand and OEM-to-OES mapping.</li><li>Removes duplicates so the list stays clear.</li><li>Supports part discovery across inventory and quotation work.</li></ul></div></details>
-<details><summary><h3>Invoice processing with AI</h3><span>Reads PDF invoices and checks them against purchase orders.</span></summary>
-<div class="body"><p>Spring Boot, Gemini API</p><ul><li>Extracts invoice fields as structured data, with validation for varied layouts.</li><li>Compares each invoice with its purchase order and flags discrepancies.</li><li>Stores results and sends notifications, replacing repeated manual comparison.</li></ul></div></details>
-<details><summary><h3>AI agents and retrieval for business tasks</h3><span>Interprets a request and routes it to an agent that can act on it.</span></summary>
-<div class="body"><p>Gemini, RAG, MCP</p><ul><li>Agents call backend tools and APIs, for example to create a request.</li><li>Retrieval combines normalized parts data, fuzzy matching, business rules and inventory.</li><li>MCP-based patterns give a structured path between the model and backend services.</li></ul></div></details>
-<details><summary><h3>WhatsApp automation bot</h3><span>Part search, booking, quotations, order tracking and support in a chat.</span></summary>
-<div class="body"><p>Python, Infinto (Surbo Chat), Spring Boot</p><ul><li>Turns customer messages into structured API calls and controlled replies.</li><li>Deployed for live operations and customer communication.</li></ul></div></details>
-<details><summary><h3>Distance and shipping engine</h3><span>Works out garage-to-vendor distance, travel time and shipping charge.</span></summary>
-<div class="body"><p>Spring Boot, Google Distance Matrix API</p><ul><li>Caches distances in the database to avoid repeat calls to the external API.</li><li>Calculates charges from vehicle category and distance.</li></ul></div></details>
-<details><summary><h3>E-commerce web application</h3><span>A responsive storefront with filtering, cart and checkout.</span></summary>
-<div class="body"><p>Angular, TypeScript, REST APIs</p><ul><li>Reusable components and Reactive Forms across modules.</li><li>State handling and rendering tuned for a responsive experience.</li></ul></div></details>
-</div>
-</section>
-
-<section id="experience">
-<h2>Experience</h2>
-<div class="job">
-<div><h3>Full Stack Developer</h3><p>Autoverse Mobility Private Limited, Bengaluru</p><p>May 2024 to present</p></div>
-<ul>
-<li>Design and build REST APIs in Java and Spring Boot for spare-parts management, quotations, logistics and daily operations.</li>
-<li>Write the business logic and persistence layer with Hibernate, JPA and SQL.</li>
-<li>Develop Angular modules and reusable components for internal applications, using TypeScript, Reactive Forms and Angular Material.</li>
-<li>Bring generative AI into production workflows with prompt engineering, structured output and validation.</li>
-<li>Improve performance through query optimization, caching, Elasticsearch tuning and fewer external API calls.</li>
-</ul>
-</div>
-<div class="job">
-<div><h3>Bachelor of Technology</h3><p>CMR Institute of Technology, Hyderabad</p></div>
-<p>Graduated in 2023 with a CGPA of 9.0.</p>
-</div>
-</section>
-
-<section id="skills">
-<h2>Skills</h2>
-<dl class="skills">
-<dt>Languages</dt><dd>Java, Python, SQL, JavaScript, TypeScript</dd>
-<dt>Backend</dt><dd>Spring Boot, REST APIs, Hibernate, JPA, Elasticsearch</dd>
-<dt>Frontend</dt><dd>Angular, Angular Material, Reactive Forms, HTML, CSS</dd>
-<dt>AI</dt><dd>Gemini API, OpenAI API, AI agents, RAG, MCP, prompt engineering, structured output, tool orchestration</dd>
-<dt>Data</dt><dd>MySQL, PostgreSQL, query optimization, caching</dd>
-<dt>Cloud and integrations</dt><dd>AWS S3, Google Places API, Google Distance Matrix API, Infinto (Surbo Chat), Playwright</dd>
-<dt>Engineering</dt><dd>System design, API optimization, fuzzy search, search relevance, deduplication, business automation</dd>
+<dl class="wrap facts">
+<div><dt>Now</dt><dd>Autoverse Mobility, since May 2024</dd></div>
+<div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+<div><dt>Core stack</dt><dd>Java, Spring Boot, Angular, Python</dd></div>
+<div><dt>Degree</dt><dd>B.Tech, 2023, CGPA 9.0</dd></div>
 </dl>
-</section>
+
+<section class="case" id="case"><div class="wrap">
+<h2>An AI agent that sources spare parts and prepares the quotation</h2>
+<p class="sub">The animation at the top of the page replays how it works. I built the agent in Python, and it runs in production.</p>
+<ol class="steps">
+<li><h3>Request</h3><p>Picks up new requests from the B2B portal through Playwright.</p></li>
+<li><h3>Ask</h3><p>Routing rules choose the vendors to message on WhatsApp, and when to remind them.</p></li>
+<li class="ai"><h3>Read</h3><p>Turns chats, part photos, bills, PDFs and Excel files into structured data.</p></li>
+<li class="ai"><h3>Match</h3><p>Reads the whole group conversation to decide which request each reply answers.</p></li>
+<li><h3>Quote</h3><p>Validates bids, picks the best vendor on stock, discount and MRP, and creates the quotation.</p></li>
+</ol>
+<p class="key"><span class="ai">Gemini interprets</span><span>Python rules decide</span></p>
+<div class="why">
+<div><h3>AI mistakes stay contained</h3><p>The model only interprets messages. Routing, validation and vendor choice stay in ordinary code.</p></div>
+<div><h3>Checked before it acted</h3><p>I compared OpenAI and Gemini models, then ran the agent in shadow mode on live replies.</p></div>
+<div><h3>Safe to restart</h3><p>Saved message memory means it resumes without re-reading around 45 WhatsApp groups.</p></div>
+</div></div></section>
+
+<section class="wrap sec" id="projects">
+<h2>More projects</h2>
+<p class="sub">Choose a skill to see where I’ve used it.</p>
+<div class="chips" id="chips" role="group" aria-label="Filter projects by skill"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="proj" id="list">
+<article data-t="Java and Spring Boot,Search"><div><h3>Search and quotation engine</h3><p class="t">Spring Boot, Elasticsearch</p></div><div><ol class="flow"><li>Messy request</li><li>Fuzzy match</li><li>Price and stock</li><li>Quotation</li></ol><details><summary>How it works</summary><ul><li>Normalization and fuzzy matching handle differences in spelling, format and naming.</li><li>OEM-to-OES mapping, brand filters, warehouse stock and deduplication cut irrelevant results.</li><li>Quotations are delivered over WhatsApp in real time.</li></ul></details></div></article>
+<article data-t="Java and Spring Boot,AI"><div><h3>AI invoice processing</h3><p class="t">Spring Boot, Gemini API</p></div><div><ol class="flow"><li>PDF invoice</li><li>Extract fields</li><li>Compare with order</li><li>Notify</li></ol><details><summary>How it works</summary><ul><li>Prompts and validation keep the output structured across varied invoice layouts.</li><li>Each invoice is compared with its purchase order to find discrepancies.</li><li>It replaces repeated manual extraction and comparison.</li></ul></details></div></article>
+<article data-t="AI,Search"><div><h3>AI agents with retrieval</h3><p class="t">Gemini, RAG, MCP</p></div><div><ol class="flow"><li>Business request</li><li>Choose agent</li><li>Retrieve data</li><li>Call the API</li></ol><details><summary>How it works</summary><ul><li>Agents take real actions through backend tools, such as creating a request.</li><li>Retrieval combines parts data, fuzzy matching, business rules and inventory.</li><li>MCP-based patterns connect the model with tools and backend services.</li></ul></details></div></article>
+<article data-t="Python,Java and Spring Boot"><div><h3>WhatsApp automation bot</h3><p class="t">Python, Infinto (Surbo Chat), Spring Boot</p></div><div><ol class="flow"><li>Customer message</li><li>Structured API call</li><li>Controlled reply</li></ol><details><summary>How it works</summary><ul><li>Covers part search, service booking, quotations, order tracking and support.</li><li>Deployed for live operations and customer communication.</li></ul></details></div></article>
+<article data-t="Java and Spring Boot,Search"><div><h3>Parts suggestion engine</h3><p class="t">Spring Boot, Elasticsearch</p></div><div><ol class="flow"><li>Part name</li><li>Find variations</li><li>Remove duplicates</li><li>Rank by stock</li></ol><details><summary>How it works</summary><ul><li>Handles different names for the same part across a large, varied inventory.</li><li>Ranks results using OEM-to-OES mapping, brand and warehouse stock.</li></ul></details></div></article>
+<article data-t="Java and Spring Boot"><div><h3>Distance and shipping engine</h3><p class="t">Spring Boot, Google Distance Matrix API</p></div><div><ol class="flow"><li>Garage and vendor</li><li>Distance and time</li><li>Shipping charge</li></ol><details><summary>How it works</summary><ul><li>Distances are cached in the database to avoid repeat calls to the external API.</li><li>Charges depend on vehicle category and distance.</li></ul></details></div></article>
+<article data-t="Angular"><div><h3>E-commerce web application</h3><p class="t">Angular, REST APIs</p></div><div><ol class="flow"><li>Browse and filter</li><li>Cart</li><li>Checkout</li></ol><details><summary>How it works</summary><ul><li>Reusable components and Reactive Forms keep the modules consistent.</li><li>State handling and rendering are tuned for a responsive experience.</li></ul></details></div></article>
+</div></section>
+
+<section class="wrap sec" id="experience"><h2>Experience</h2>
+<div class="job"><div><h3>Full Stack Developer</h3><p>Autoverse Mobility Private Limited, Bengaluru</p><p>May 2024 to present</p></div>
+<ul><li>Design and build REST APIs in Java and Spring Boot for spare-parts management, quotations, logistics and daily operations.</li><li>Write business logic and persistence with Hibernate, JPA and SQL.</li><li>Develop Angular modules and reusable components for internal applications.</li><li>Bring generative AI into production with prompt engineering, structured output and validation.</li><li>Improve performance through query optimization, caching, Elasticsearch tuning and fewer external API calls.</li></ul></div>
+<div class="job"><div><h3>Bachelor of Technology</h3><p>CMR Institute of Technology, Hyderabad</p></div><p>Graduated in 2023 with a CGPA of 9.0.</p></div></section>
+
+<section class="wrap sec" id="skills"><h2>Skills</h2>
+<dl class="skills">
+<div><dt>Languages</dt><dd>Java, Python, SQL, JavaScript, TypeScript</dd></div>
+<div><dt>Backend</dt><dd>Spring Boot, REST APIs, Hibernate, JPA, Elasticsearch</dd></div>
+<div><dt>Frontend</dt><dd>Angular, Angular Material, Reactive Forms, HTML, CSS</dd></div>
+<div><dt>AI</dt><dd>Gemini API, OpenAI API, AI agents, RAG, MCP, prompt engineering, structured output</dd></div>
+<div><dt>Data</dt><dd>MySQL, PostgreSQL, query optimization, caching</dd></div>
+<div><dt>Cloud and integrations</dt><dd>AWS S3, Google Places API, Google Distance Matrix API, Infinto (Surbo Chat), Playwright</dd></div>
+</dl></section>
 </main>
-
-<footer class="contact" id="contact"><div class="wrap">
-<h2>Let’s talk</h2>
-<p>If you’re working on search, automation or AI inside a real business process, I’d like to hear about it.</p>
-<a class="mail" href="mailto:kiranpasunuti971@gmail.com">kiranpasunuti971@gmail.com</a>
-<div class="links"><a href="https://gitlab.com/kiranpasunuti671">GitLab</a><a href="#top">Back to top</a></div>
-</div></footer>
-
+<footer><section class="contact" id="contact"><div class="wrap"><div><h2>Have a role or a project in mind?</h2><a class="mail" href="mailto:kiranpasunuti971@gmail.com">kiranpasunuti971@gmail.com</a></div>
+<div class="acts"><a class="btn" href="mailto:kiranpasunuti971@gmail.com">Write an email</a><button class="btn alt copy" type="button">Copy email</button></div></div></section>
+<div class="wrap end"><a href="https://gitlab.com/kiranpasunuti671">GitLab profile</a><a href="#top">Back to top</a></div></footer>
+<p class="sr" id="say" aria-live="polite"></p>
 <script>
 (function(){
-var P=[
-{n:'Wheel nut',k:'wheel nut lug',x:40,y:478},
-{n:'Alloy wheel',k:'alloy wheel rim',x:120,y:440},
-{n:'Front brake disc',k:'front brake disc rotor',x:275,y:366},
-{n:'Front brake pad',k:'front brake pad',x:352,y:330},
-{n:'Brake caliper',k:'front brake caliper',x:412,y:301},
-{n:'Dust shield',k:'brake dust shield cover',x:490,y:264},
-{n:'Wheel hub',k:'front wheel hub',x:588,y:217},
-{n:'Wheel bearing',k:'front wheel bearing',x:680,y:173}];
-var AB={frt:'front',fr:'front',frnt:'front',brk:'brake',brek:'brake',pd:'pad',pads:'pad',dsc:'disc',disk:'disc',rotar:'rotor',brg:'bearing',bering:'bearing',whl:'wheel',wheal:'wheel',clpr:'caliper',calipar:'caliper',nuts:'nut',aloy:'alloy',shld:'shield'};
-var DX=.9,DY=-.43,A=.4,r=Math.round;
-function pt(R,a,o){return[A*R*Math.cos(a)+o*DX,R*Math.sin(a)+o*DY]}
-function poly(p){return'M'+p.map(function(c){return r(c[0]*10)/10+' '+r(c[1]*10)/10}).join('L')+'Z'}
-function ring(R,o,c){return'<ellipse class="'+(c||'d')+'" cx="'+o*DX+'" cy="'+o*DY+'" rx="'+A*R+'" ry="'+R+'"/>'}
-function cyl(R,a,b){var t=Math.atan2(DX,-DY*A),p=[],i;
-for(i=0;i<=24;i++)p.push(pt(R,t-Math.PI-0+Math.PI*i/24,b));
-for(i=0;i<=24;i++)p.push(pt(R,t+Math.PI*i/24,a));
-return'<path class="f" d="'+poly(p)+'"/>'+ring(R,a,'f')}
-function sector(R1,R2,a,b,o,w){var F=[],B=[],i,c=[0,16,17,33],s='';
-function add(L,k){for(i=0;i<=16;i++)L.push(pt(R2,a+(b-a)*i/16,k));for(i=16;i>=0;i--)L.push(pt(R1,a+(b-a)*i/16,k))}
-add(F,o);add(B,o+w);s='<path class="f" d="'+poly(B)+'"/>';
-for(i=0;i<34;i++){var j=(i+1)%34;s+='<path class="q" d="'+poly([F[i],F[j],B[j],B[i]])+'"/>'}
-c.forEach(function(i){s+='<path class="d" d="M'+F[i]+'L'+B[i]+'"/>'});
-return s+'<path class="f" d="'+poly(F)+'"/>'}
-function holes(n,R,s,o,c){var h='',i,p;for(i=0;i<n;i++){p=pt(R,i*2*Math.PI/n-1.57,o);h+='<ellipse class="'+(c||'d')+'" cx="'+p[0]+'" cy="'+p[1]+'" rx="'+s*A+'" ry="'+s+'"/>'}return h}
-function spokes(){var s='',i,a;for(i=0;i<5;i++){a=i*2*Math.PI/5-1.57;s+='<path class="d" d="'+poly([pt(34,a+.35,0),pt(112,a+.16,0),pt(112,a+1.1,0),pt(34,a+.9,0)])+'"/>'}return s}
-var D=[
-function(){var s='',i,p;for(i=0;i<5;i++){p=pt(36,i*2*Math.PI/5-1.57,0);s+='<g transform="translate('+p+')">'+cyl(10,0,16)+ring(5,0)+'</g>'}return s},
-function(){return cyl(138,0,62)+ring(124,0)+spokes()+ring(26,0)+holes(5,18,3.5,0)},
-function(){return cyl(112,0,14)+ring(66,0)+cyl(50,-16,0)+ring(20,-16)+holes(5,34,4,-16)},
-function(){return sector(66,108,-2.15,-1,0,9)+sector(66,108,-2.15,-1,26,9)},
-function(){return sector(58,124,-2.25,-.9,0,46)+holes(1,90,16,0)},
-function(){return cyl(112,0,5)+ring(38,0)+ring(98,0)},
-function(){return cyl(24,30,64)+cyl(60,8,18)+holes(5,42,5,8)+cyl(24,-14,8)+ring(12,-14)},
-function(){return cyl(46,0,30)+ring(36,0)+ring(22,0)+holes(10,29,4.5,0)}];
-var TAG=[[0,82],[0,-172],[0,150],[-44,-142],[30,-168],[34,146],[14,102],[14,-92]];
-var rig=document.getElementById('rig'),q=document.getElementById('q'),out=document.getElementById('out'),h='<path class="part d" d="M10 492L752 138" style="fill:none;stroke:var(--ink);stroke-dasharray:14 5 3 5"/>';
-for(var i=7;i>=0;i--){var t=TAG[i];h+='<g class="part" data-i="'+i+'"><g transform="translate('+P[i].x+' '+P[i].y+')"><g class="tag"><line x1="'+t[0]*.6+'" y1="'+t[1]*.6+'" x2="'+t[0]+'" y2="'+t[1]+'"/></g>'+D[i]()+'<g class="tag"><circle cx="'+t[0]+'" cy="'+t[1]+'" r="15"/><text x="'+t[0]+'" y="'+(t[1]+6)+'">'+(i+1)+'</text></g></g></g>'}
-rig.innerHTML=h;
-function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i];for(j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
-function sim(a,b){return a.length>2&&b.indexOf(a)===0?.9:1-lev(a,b)/Math.max(a.length,b.length)}
-function norm(s){return s.toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean).map(function(w){return AB[w]||w})}
-function find(s){var w=norm(s),best={i:-1,s:0},fixed=[];if(!w.length)return null;
-P.forEach(function(p,i){var ks=p.k.split(' '),tot=0,f=[];w.forEach(function(x){var b=0,m=x;ks.forEach(function(k){var v=sim(x,k);if(v>b){b=v;m=k}});tot+=b>=.6?b:0;f.push(b>=.6?m:x)});
-var v=tot/w.length-.02*Math.max(0,ks.length-w.length);if(v>best.s){best={i:i,s:v};fixed=f}});
-return best.s<.5?{i:-1}:{i:best.i,read:fixed.join(' ')}}
-function show(i){rig.querySelectorAll('g.part').forEach(function(g){var on=+g.dataset.i===i;g.classList.toggle('on',on);g.style.transform=on?'translateY(-22px)':''})}
-function line(tag,txt){var e=document.createElement(tag);e.textContent=txt;return e}
-function run(){var m=find(q.value);out.textContent='';
-if(!m){show(-1);out.append(line('p','Type a part name, or pick a number on the drawing.'));return}
-if(m.i<0){show(-1);out.append(line('p','No match in these eight parts. Try “brake disc” or “wheel bearing”.'));return}
-show(m.i);var p=document.createElement('p');p.append(line('b',P[m.i].n));out.append(p,line('p','Number '+(m.i+1)+' on the drawing. Your text was read as “'+m.read+'”.'))}
-['whl brg','calipar','brake rotar','aloy wheal'].forEach(function(t){var b=line('button',t);b.type='button';b.onclick=function(){q.value=t;run()};document.getElementById('tries').append(b)});
-rig.addEventListener('click',function(e){var g=e.target.closest('g.part');if(g){q.value=P[+g.dataset.i].n.toLowerCase();run()}});
-q.addEventListener('input',run);run();
+var d=document,$=function(s){return[].slice.call(d.querySelectorAll(s))},root=d.documentElement;
+$('.copy').forEach(function(b){b.onclick=function(){var m='kiranpasunuti971@gmail.com';
+function done(t){b.textContent=t;d.getElementById('say').textContent=t;setTimeout(function(){b.textContent='Copy email'},2200)}
+if(navigator.clipboard)navigator.clipboard.writeText(m).then(function(){done('Email copied')},function(){location.href='mailto:'+m});else location.href='mailto:'+m}});
+var S=[
+{r:'Front brake pad, quantity 2',a:'Front brake pad, qty 2. Brand, MRP, delivery?',v:'Vendor A',m:[['original','Brand','Original'],' hai, ',['mrp 1850','MRP','₹1,850'],', stock ',['hai','Stock','Available'],', ',['kal tak','Delivery','Tomorrow'],' mil jayega'],id:'R-101',e:'Best bid selected. Quotation created.'},
+{r:'Oil filter, quantity 4',a:'Oil filter, qty 4. Brand, MRP, delivery?',v:'Vendor B sent a bill photo',bill:1,m:['Oil filter x 4\n',['OES','Brand','OES'],'\n',['MRP 320.00','MRP','₹320'],'\n',['Ready stock','Stock','Available'],', ',['same day','Delivery','Today']],id:'R-102',e:'Best bid selected. Quotation created.'},
+{r:'Headlamp, left side',a:'Left headlamp, qty 1. Brand, MRP, delivery?',v:'Vendor C',m:['haan ',['mil jayega','Stock','Available'],', ',['2 din','Delivery','2 days'],' lagega'],id:'R-103',ask:1,e:'Brand and price are missing. Passed to the operations team.'}];
+var F=['Brand','MRP','Stock','Delivery','Request'],live=d.getElementById('live'),chat=d.getElementById('chat'),read=d.getElementById('read'),now=d.getElementById('now'),play=d.getElementById('play'),pipe=$('.pipe li'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,paused=false,fast=false,seen=true;
+function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function wait(ms){if(fast)return Promise.resolve();return new Promise(function(ok){var id=setInterval(function(){if(paused||d.hidden||!seen)return;ms-=50;if(ms<=0){clearInterval(id);ok()}},50)})}
+function stage(i,t){pipe.forEach(function(p,j){p.classList.toggle('done',j<i);p.classList.toggle('now',j===i)});say(t,i===2||i===3)}
+function say(t,ai){now.textContent=t;now.style.setProperty('--c',ai?'var(--acc)':'var(--rule)')}
+function set(k,v,c){var x=read.querySelector('[data-k="'+k+'"]');x.textContent=v;x.className=c||'new'}
+async function one(s){
+chat.textContent='';read.textContent='';F.forEach(function(k){var r=el('div'),v=el('dd');v.dataset.k=k;r.append(el('dt','',k),v);read.append(r)});
+stage(0,'New request: '+s.r);await wait(1700);
+stage(1,'Asking the right vendors on WhatsApp');var o=el('p','msg out');o.append(el('small','','Agent'),s.a);chat.append(o);await wait(1300);
+var w=el('p','msg dots');w.append(el('i'),el('i'),el('i'));chat.append(w);await wait(1500);w.remove();
+var g=el('p','msg'+(s.bill?' bill':'')),bits=[];g.append(el('small','',s.v));s.m.forEach(function(x){if(typeof x==='string')g.append(x);else{var b=el('b','',x[0]);g.append(b);bits.push([b,x])}});chat.append(g);
+await wait(900);stage(2,s.bill?'Reading the photo':'Reading the reply');await wait(700);
+for(var b of bits){b[0].classList.add('hit');say('Found '+(b[1][1]==='MRP'?'MRP':b[1][1].toLowerCase())+': '+b[1][2],1);await wait(450);set(b[1][1],b[1][2]);await wait(750)}
+F.slice(0,4).forEach(function(k){if(!read.querySelector('[data-k="'+k+'"]').textContent)set(k,'Not given','gap')});
+stage(3,'Checking the reply against open requests');await wait(1700);set('Request',s.id);await wait(900);
+stage(4,s.ask?'Checking the bid':'Comparing stock, discount and MRP');await wait(1500);
+say(s.e);chat.append(el('p','msg out',s.ask?'Needs a person: '+s.id:'Quotation ready: '+s.id));await wait(3200)}
+function hold(p){paused=p;d.body.classList.toggle('paused',p);play.textContent=p?'Play':'Pause'}
+play.onclick=function(){hold(!paused)};
+(async function(){var i=0;if(calm){fast=true;await one(S[0]);fast=false;hold(true);await wait(50);i=1}for(;;){await one(S[i%S.length]);i++}})();
+$('.flow').forEach(function(f){[].forEach.call(f.children,function(l,i){l.style.setProperty('--i',i)})});
+var arts=$('#list article'),names=['All projects','Java and Spring Boot','AI','Search','Python','Angular'],chips=d.getElementById('chips'),btns=[];
+function pick(n){var c=0;arts.forEach(function(a){var on=n===names[0]||a.dataset.t.split(',').indexOf(n)>-1;a.hidden=!on;c+=on});
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===n)});
+d.getElementById('count').textContent=c+(c===1?' project':' projects')+(n==='Python'||n==='AI'?', plus the sourcing agent':'')}
+names.forEach(function(n){var b=d.createElement('button');b.type='button';b.textContent=n;b.onclick=function(){pick(n)};btns.push(b);chips.append(b)});pick(names[0]);
+var links=$('.head nav a');
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting}).observe(live);var ro=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting)})},{rootMargin:'-42% 0px -42% 0px'});arts.forEach(function(a){ro.observe(a)});var io=new IntersectionObserver(function(es){es.forEach(function(e){var l=links.filter(function(a){return a.hash==='#'+e.target.id})[0];if(e.isIntersecting)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})},{rootMargin:'-35% 0px -64% 0px'});links.forEach(function(a){io.observe(d.querySelector(a.hash))})}
 })();
 </script>
 </body>
